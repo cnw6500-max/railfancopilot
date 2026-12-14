@@ -302,9 +302,9 @@ struct SettingsView: View {
 
                     // ── Links ─────────────────────────────────────────────────
                     Section(header: Text("Links").foregroundColor(.textMuted)) {
-                        LinkRow(label: "Privacy Policy",     url: "https://railfancopilot.com/privacy")
-                        LinkRow(label: "Terms of Service",   url: "https://railfancopilot.com/terms")
-                        LinkRow(label: "Support / Feedback", url: "mailto:support@railfancopilot.com")
+                        LinkRow(label: "Privacy Policy",     url: "https://railfan-copilot.web.app/privacy.html")
+                        LinkRow(label: "Terms of Service",   url: "https://railfan-copilot.web.app/terms.html")
+                        LinkRow(label: "Support / Feedback", url: "https://railfan-copilot.web.app/support.html")
                     }
                     .listRowBackground(Color.bgCard)
 

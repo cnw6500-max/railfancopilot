@@ -630,7 +630,7 @@ fun SettingsScreen(vm: RailFanViewModel, onUpgrade: () -> Unit = {}, onNavigateT
                     icon = Icons.Default.Gavel,
                     title = "Terms of Service",
                     subtitle = "App usage terms and conditions",
-                    url = "https://railfan-copilot.web.app/privacy.html"
+                    url = "https://railfan-copilot.web.app/terms.html"
                 )
                 SettingsDivider()
                 LinkRow(
