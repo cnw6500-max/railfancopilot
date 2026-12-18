@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MoreView: View {
     @ObservedObject var vm: RailFanViewModel
+    @AppStorage("tracksideBetaCardHidden") private var tracksideBetaHidden = false
 
     var body: some View {
         NavigationView {
@@ -9,6 +10,9 @@ struct MoreView: View {
                 Color.bgPrimary.ignoresSafeArea()
                 ScrollView {
                     VStack(spacing: 10) {
+                        if !tracksideBetaHidden {
+                            TracksideBetaCard { tracksideBetaHidden = true }
+                        }
                         MoreRow(icon: "antenna.radiowaves.left.and.right", color: .green,
                                 title: "Scanner",
                                 subtitle: "Live railroad radio feeds") {
@@ -64,6 +68,57 @@ struct MoreView: View {
             .toolbarBackground(Color.bgPrimary, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
         }
+    }
+}
+
+// ── Trackside Bids beta card ──────────────────────────────────────────────────
+// Trackside Bids (same company) is recruiting beta sellers. The card stays until the
+// user taps Hide. The link's ?src=app shows on the Trackside admin page as the source.
+struct TracksideBetaCard: View {
+    let onHide: () -> Void
+    @Environment(\.openURL) private var openURL
+    private let url = URL(string: "https://tracksidebids.com/beta?src=app")!
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Text("FREE BETA")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundColor(.bgPrimary)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 2)
+                    .background(Capsule().fill(Color.orange))
+                Text("From the makers of Railfan Copilot")
+                    .font(.system(size: 11))
+                    .foregroundColor(.textMuted)
+            }
+            Text("Sell your railroad slides on Trackside Bids")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundColor(.textPrimary)
+            Text("An auction site just for railroad slides, negatives and prints. No fees during the beta, and testers get a free year of the Collector plan.")
+                .font(.system(size: 12))
+                .foregroundColor(.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Button { openURL(url) } label: {
+                    Text("Join the beta")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundColor(.bgPrimary)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .background(Capsule().fill(Color.orange))
+                }
+                Spacer()
+                Button("Hide", action: onHide)
+                    .font(.system(size: 13))
+                    .foregroundColor(.textMuted)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.bgCard))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.orange.opacity(0.6), lineWidth: 1))
+        .padding(.horizontal)
     }
 }
 

@@ -12,9 +12,13 @@ git pull origin main
 
 | | Android | iOS |
 |---|---|---|
-| Version | 2.7.6 | 2.7.6 (`iosApp/project.yml`) |
-| Build | versionCode 53 | CFBundleVersion 53 (kept equal to Android's versionCode) |
-| Store | 50 (2.7.4) in production; 52/53 built locally, not yet uploaded | Last store build 2.7.3 (6), built by hand on the Mac |
+| Version | 2.7.7 | 2.7.7 (`iosApp/project.yml`) |
+| Build | versionCode 54 | CFBundleVersion 54 (kept equal to Android's versionCode) |
+| Store | 53 (2.7.6) in production since Nov 6, 2026 | Last store build 2.7.3 (6), built by hand on the Mac |
+
+Update (Dec 17, 2026): 2.7.7 (54) adds the Trackside Bids beta card on the More screen
+(`TracksideBetaCard` in `Views/MoreView.swift`), also uncompiled Swift. The Play app now lives in
+the Trackside Bids, LLC developer account.
 
 iOS 2.7.6 (53) contains, relative to the last App Store build:
 

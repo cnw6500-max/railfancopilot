@@ -1,6 +1,11 @@
 # Changelog
 
-## 2.7.6 (Android versionCode 53 · iOS build 53) — unreleased
+## 2.7.7 (Android versionCode 54 · iOS build 54) — unreleased
+### Trackside Bids beta card (Android + iOS)
+- The More screen opens with a card inviting slide collectors to the free Trackside Bids beta (same company). **Join the beta** opens `https://tracksidebids.com/beta?src=app`, so those sign-ups show as "app" on the Trackside admin page. **Hide** removes it for good (SharedPreferences on Android, `@AppStorage` on iOS).
+- iOS: the Swift for the card has not been compiled yet. Build it on the Mac along with the 2.7.6 work below.
+
+## 2.7.6 (Android versionCode 53 · iOS build 53) — Android released Nov 6, 2026; iOS unreleased
 iOS version and build number now track Android's versionName and versionCode.
 
 ### Saved-spot arrival alerts
